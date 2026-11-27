@@ -48,7 +48,14 @@ export class ErrorHandlerService implements ErrorHandler {
       // Read by the server SDK; the browser reads client.javascript below.
       codeVersion: envVars.rev,
       ...(isServer
-        ? {}
+        ? {
+            // Something in the SSR Lambda occasionally rejects a promise with no reason at all, which
+            // Rollbar reports as "Item sent with null or missing arguments" with nothing to go on (#820).
+            checkIgnore: (isUncaught, _args, item) =>
+              isUncaught &&
+              (item?.["body"] as { message?: { body?: string } } | undefined)?.message?.body ===
+                "Item sent with null or missing arguments.",
+          }
         : {
             // Keep a busy page (or a stale tab after a deploy) from flooding Rollbar,
             // and ignore errors whose stack never touches our own scripts
