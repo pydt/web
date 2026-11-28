@@ -46,7 +46,8 @@ jobs:
       - name: Invalidate CloudFront
         uses: chetan/invalidate-cloudfront-action@v2
         env:
-          DISTRIBUTION: ${{ secrets[format('DISTRIBUTION_{0}', steps.extract_branch.outputs.branch)] }}
+          # Name both secrets: a computed secrets[...] lookup makes GitHub pass every secret to the runner
+          DISTRIBUTION: ${{ github.ref_name == 'master' && secrets.DISTRIBUTION_MASTER || secrets.DISTRIBUTION_DEVELOP }}
           # Everything, not just the service worker files: if ngsw.json lists a new hash for a file
           # (say, a replaced image) while CloudFront still serves the old copy, the service worker
           # rejects the whole new version and users stay on the old one. "/*" counts as one path.
