@@ -2,7 +2,7 @@
   "name": "web",
   "version": "0.0.0",
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=26.12.1"
   },
   "scripts": {
     "ng": "ng",
@@ -64,7 +64,7 @@
     "@types/express": "^5.0.1",
     "@types/file-saver": "^2.0.7",
     "@types/lodash": "^4.17.24",
-    "@types/node": "^22.20.0",
+    "@types/node": "^26.6.11",
     "@types/remove-markdown": "^0.3.4",
     "@typescript-eslint/eslint-plugin": "^8.73.0",
     "@typescript-eslint/parser": "^8.73.0",
