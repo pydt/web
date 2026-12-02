@@ -7,7 +7,7 @@ plugins:
 
 provider:
   name: aws
-  runtime: nodejs22.x
+  runtime: nodejs26.x
   memorySize: 1024
   timeout: 30
   stage: dev
