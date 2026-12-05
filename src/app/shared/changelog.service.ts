@@ -24,6 +24,11 @@ interface GithubRelease {
 
 const WEBSITE_CHANGES: Changelog[] = [
   {
+    date: "2026-12-05",
+    desc: `### Limit joins by turn time
+When you create or edit a game, you can set a maximum recent average turn time (6 to 24 hours). Players whose average over their last 100 turns is over the limit can't join. New players with fewer than 10 turns can always join, so nobody gets shut out before they've played. Open Games shows the limit as a badge next to the game name. ([forum](https://discourse.playyourdamnturn.com/t/9293))`,
+  },
+  {
     date: "2026-11-17",
     desc: `### Civ 7 age transitions work now!
 Civ 7 hotseat games can finally move on to the next age. Firaxis still hasn't fixed the underlying hotseat bug, so the PYDT mod works around it and handles the transition for you. Make sure everyone in your game has the latest version of the mod (Steam should update it automatically, restart Steam if you're not sure): https://steamcommunity.com/sharedfiles/filedetails/?id=3751833377
