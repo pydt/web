@@ -84,6 +84,12 @@
                   <div class="col-md-6">
                     <p><b>Turn Timer Vacation Mode Behavior:</b> {{ game | turnTimerVacation }}</p>
                   </div>
+                  <div class="col-md-6">
+                    <p>
+                      <b>Skip Players Requesting Substitution:</b>
+                      {{ game.turnTimerSkipSubstitutionRequested ? "Yes" : "No" }}
+                    </p>
+                  </div>
                 }
                 @if (game.webhookUrl) {
                   <div class="col-md-6">

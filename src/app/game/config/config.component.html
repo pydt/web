@@ -481,6 +481,25 @@
         </div>
       </div>
     </div>
+    <div class="row mb-3">
+      <label class="col-sm-3 col-form-label pt-0" for="turnTimerSkipSubstitutionRequested">
+        Skip Players Requesting Substitution:
+      </label>
+      <div class="col-sm-9">
+        <div class="form-check">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            id="turnTimerSkipSubstitutionRequested"
+            [(ngModel)]="model.turnTimerSkipSubstitutionRequested"
+          />
+        </div>
+        <div class="form-text">
+          When this is off, the turn timer won't skip a player who has asked for a substitute, so the game waits until
+          someone takes their place or they cancel the request. This applies even if they're on vacation.
+        </div>
+      </div>
+    </div>
   }
 }
 <div class="row mb-3">

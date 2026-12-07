@@ -17,6 +17,8 @@ export class ConfigureGameModel {
   public allowDuplicateLeaders = false;
   public turnTimerEnabled;
   public turnTimerVacationHandling = Game.TurnTimerVacationHandlingEnum.SKIPAFTERTIMER;
+  // Off: the turn timer waits on a player who asked for a substitute. Forum #14493.
+  public turnTimerSkipSubstitutionRequested = false;
   // Max average turn time (over each player's last 100 turns) to join, in hours. Forum #9293.
   public maxTurnAverageEnabled = false;
   public maxTurnAverageHours = 10;
@@ -43,6 +45,7 @@ export class ConfigureGameModel {
     this.allowDuplicateLeaders = game.allowDuplicateLeaders;
     this.webhookUrl = game.webhookUrl;
     this.turnTimerVacationHandling = game.turnTimerVacationHandling || "SKIP_AFTER_TIMER";
+    this.turnTimerSkipSubstitutionRequested = !!game.turnTimerSkipSubstitutionRequested;
     this.maxTurnAverageEnabled = !!game.maxRecentTurnAverageMinutes;
     this.maxTurnAverageHours = game.maxRecentTurnAverageMinutes ? game.maxRecentTurnAverageMinutes / 60 : 10;
 
@@ -143,7 +146,11 @@ export class ConfigureGameModel {
       randomOnly: this.randomOnly,
       allowDuplicateLeaders: this.allowDuplicateLeaders,
       ...(this.turnTimerEnabled
-        ? { turnTimerMinutes: this.turnTimerMinutes, turnTimerVacationHandling: this.turnTimerVacationHandling }
+        ? {
+            turnTimerMinutes: this.turnTimerMinutes,
+            turnTimerVacationHandling: this.turnTimerVacationHandling,
+            turnTimerSkipSubstitutionRequested: this.turnTimerSkipSubstitutionRequested,
+          }
         : {}),
       ...(this.maxTurnAverageEnabled ? { maxRecentTurnAverageMinutes: this.maxTurnAverageHours * 60 } : {}),
       webhookUrl: this.webhookUrl,
