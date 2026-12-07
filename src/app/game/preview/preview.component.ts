@@ -21,12 +21,13 @@ import {
   CivGame,
   MetadataCacheService,
   HOUR_OF_DAY_KEY,
+  playHourUtc,
+  sortPlayersByPlayTimes,
   CountdownUtility,
   GAMEFLAG,
   PlayerAvatarComponent,
 } from "pydt-shared";
 import { AuthService, NotificationService } from "../../shared";
-import { orderBy } from "lodash";
 import { BehaviorSubject, Observable, map } from "rxjs";
 import { TooltipDirective } from "ngx-bootstrap/tooltip";
 import { DragulaModule } from "ng2-dragula";
@@ -75,10 +76,6 @@ export class GamePreviewComponent implements OnChanges {
   gamePlayerProfiles: SteamProfileMap = {};
   games: CivGame[] = [];
   private civDefs: CivDef[];
-  sortResults: {
-    user: User;
-    maxHour: number;
-  }[];
   userCache: User[] = [];
   hours = [...Array(24).keys()];
   playerUsers$ = this.reorderableIndexes$.pipe(
@@ -200,7 +197,7 @@ export class GamePreviewComponent implements OnChanges {
     if (!user.hourOfDayQueue) {
       return [
         {
-          timezoneHour: user.timezone ? GamePreviewComponent.timezoneHour(user) : 12,
+          timezoneHour: user.timezone ? new Date(Date.UTC(2000, 1, 1, playHourUtc(user))).getHours() : 12,
         },
       ];
     }
@@ -245,49 +242,12 @@ export class GamePreviewComponent implements OnChanges {
     return hourlyTurns.reduce((maxIndex, x, i, arr) => (x > arr[maxIndex] ? i : maxIndex), 0);
   }
 
-  private static timezoneHour(user: User) {
-    const offset = parseInt(user.timezone.match(/^GMT\s([-+]\d{1,2}):\d{2}$/)[1], 10);
-    const utcNoon = (12 + offset * -1) % 12;
-    const localNoon = new Date(Date.UTC(2000, 1, 1, utcNoon)).getHours();
-    return localNoon;
-  }
-
+  // Same sort the api runs as players join (#14513), from pydt-shared
   async sortViaPlayTimes() {
-    const userData = await this.loadUsers();
+    const users = await this.loadUsers();
+    const sorted = sortPlayersByPlayTimes(this.game.players, users);
 
-    const maxHours = userData
-      .map(user => {
-        // Not sure of a better default...
-        let maxHour = 12;
-
-        if (user.hourOfDayQueue?.length) {
-          const localHours = this.localHours(user);
-          maxHour = GamePreviewComponent.getMaxHourIndex(localHours);
-        } else if (user.timezone) {
-          maxHour = GamePreviewComponent.timezoneHour(user);
-        }
-
-        return {
-          user,
-          maxHour,
-        };
-      })
-      .map((user, i, arr) => {
-        // If current user's max hour is less than the admin's, increment it by a day for sorting
-        if (i > 0 && user.maxHour < arr[0].maxHour) {
-          user.maxHour += 24;
-        }
-
-        return user;
-      });
-
-    const orderedPlayers = orderBy(maxHours.slice(1), "maxHour");
-
-    this.sortResults = [maxHours[0], ...orderedPlayers];
-
-    this.reorderableIndexes$.next(
-      orderedPlayers.map(x => this.gamePlayers.findIndex(y => y?.steamId === x.user.steamId)),
-    );
+    this.reorderableIndexes$.next(sorted.slice(1).map(player => this.game.players.indexOf(player)));
   }
 
   // The user shown in the pop-up (null while it loads)
