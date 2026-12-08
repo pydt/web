@@ -280,11 +280,13 @@ export class GameDetailComponent implements OnInit {
     } else {
       this.availableCivs = Utility.filterCivsByDlc(this.civGame.leaders, this.game.dlc).slice();
 
-      for (const player of this.game.players) {
-        const curLeader = this.findLeader(player.civType);
+      if (!game.allowDuplicateLeaders) {
+        for (const player of this.game.players) {
+          const curLeader = this.findLeader(player.civType);
 
-        if (curLeader && curLeader.civKey !== this.metadata.randomCiv.civKey) {
-          this.availableCivs = this.availableCivs.filter(x => x !== curLeader);
+          if (curLeader && curLeader.civKey !== this.metadata.randomCiv.civKey) {
+            this.availableCivs = this.availableCivs.filter(x => x !== curLeader);
+          }
         }
       }
 
