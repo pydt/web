@@ -1,3 +1,12 @@
+// The screenshot is washed out with white so the black heading text stays readable
+.home-hero {
+  padding: 48px 0;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)),
+    url(/img/pydt_home_bg_civ7.webp) no-repeat fixed center;
+  background-size: cover;
+}
+
 h1 {
   font-weight: bold;
   margin-top: 0;
