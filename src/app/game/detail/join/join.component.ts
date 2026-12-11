@@ -1,3 +1,4 @@
+import { MarkdownComponent } from "ngx-markdown";
 import {
   Component,
   EventEmitter,
@@ -26,7 +27,7 @@ const TURN_AVERAGE_LIMIT_MIN_TURNS = 10;
   selector: "pydt-game-detail-join",
   templateUrl: "./join.component.html",
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ClipboardModule, SelectCivComponent, FormsModule, ModalDirective, RouterLink],
+  imports: [MarkdownComponent, ClipboardModule, SelectCivComponent, FormsModule, ModalDirective, RouterLink],
 })
 export class GameDetailJoinComponent implements OnChanges {
   private auth = inject(AuthService);

@@ -490,3 +490,12 @@ input[type=range]::-moz-range-thumb {
 .col-12-slots {
   @include make-slot-column(12);
 }
+
+// Per-game setup info (markdown from the game metadata) shown in an alert
+.game-setup-info {
+  p:last-child,
+  ol:last-child,
+  ul:last-child {
+    margin-bottom: 0;
+  }
+}

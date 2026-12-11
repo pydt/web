@@ -2,6 +2,11 @@
   <label class="col-sm-3 col-form-label">Game Type:</label>
   <div class="col-sm-9">
     <p class="form-control-plaintext">{{ model.civGame.displayName }}</p>
+    @if (!game && model.civGame.setupInfo) {
+      <div class="alert alert-info mb-0 game-setup-info">
+        <markdown [data]="model.civGame.setupInfo"></markdown>
+      </div>
+    }
   </div>
 </div>
 @if (game && game.inProgress) {

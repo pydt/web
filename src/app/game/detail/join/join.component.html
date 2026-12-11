@@ -29,14 +29,9 @@
                 turn over their last 100 turns. Players with fewer than 10 turns can always join.
               </p>
             }
-            @if (game.gameType === "CIV7") {
-              <div class="alert alert-info">
-                Civilization 7 requires the <strong>PYDT Hotseat Support</strong> mod. Make sure you've subscribed to it
-                on the
-                <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3751833377" target="_blank"
-                  >Steam Workshop</a
-                >
-                before joining!
+            @if (civGame?.setupInfo) {
+              <div class="alert alert-info game-setup-info">
+                <markdown [data]="civGame.setupInfo"></markdown>
               </div>
             }
             <pydt-select-civ
