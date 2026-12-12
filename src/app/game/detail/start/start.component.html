@@ -35,7 +35,13 @@
         <button type="button" class="btn-close" aria-label="Close" (click)="confirmStartGameModal.hide()"></button>
       </div>
       <div class="modal-body">
-        Are you sure you're ready to start this game with <b>{{ game?.players.length }}</b> human players?
+        <p>
+          Are you sure you're ready to start this game with <b>{{ game?.players.length }}</b> human players?
+        </p>
+        <p class="mb-0">
+          Double-check the turn order first. Players are sorted by play time as they join, and you can drag them into a
+          different order, but the order is locked once the first turn is uploaded.
+        </p>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" (click)="confirmStartGameModal.hide()">Cancel</button>
