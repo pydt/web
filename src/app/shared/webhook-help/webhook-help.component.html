@@ -1,0 +1,89 @@
+<button type="button" class="btn btn-link btn-sm p-0 align-baseline" (click)="show()">How do webhooks work?</button>
+
+<div
+  bsModal
+  #modal="bs-modal"
+  class="modal fade"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="webhookHelpModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title" id="webhookHelpModalLabel">Webhooks</h4>
+        <button type="button" class="btn-close" aria-label="Close" (click)="hide()"></button>
+      </div>
+      <div class="modal-body">
+        <p>
+          A webhook is a web address that Play Your Damn Turn calls when there's a new turn, so turn notifications can
+          show up somewhere other than email, like a Discord channel.
+        </p>
+
+        <h5>When it's called</h5>
+        @if (kind() === "game") {
+          <p>
+            The game's webhook is called for <strong>every player's turn</strong> in this game, so it's the one to use
+            for a channel the whole group watches. Only the game's creator can change it, and players in the game can
+            see it.
+          </p>
+        } @else {
+          <p>
+            Your profile webhook is called when it's <strong>your turn</strong> in any of your games, so it's the one to
+            use for notifications just for you. To notify a whole group about one game, set the webhook in that game's
+            settings instead.
+          </p>
+        }
+        <p>Webhooks aren't called while the player whose turn it is has vacation mode on.</p>
+
+        <h5>Setting one up in Discord</h5>
+        <ol>
+          <li>
+            In your Discord server, open the channel's settings (the gear next to its name), then
+            <strong>Integrations</strong> &rarr; <strong>Webhooks</strong> &rarr; <strong>New Webhook</strong>. You need
+            the Manage Webhooks permission.
+          </li>
+          <li>Give it a name and picture if you like, then click <strong>Copy Webhook URL</strong>.</li>
+          <li>Paste that address into the webhook box here and save.</li>
+        </ol>
+        <p>
+          The next turn will post a message like <em>"It's Bob's turn in Friday Night Civ (Round 42)"</em> in that
+          channel. Discord's own guide:
+          <a
+            href="https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks"
+            target="_blank"
+            rel="noopener"
+            >Intro to Webhooks</a
+          >.
+        </p>
+        <p>
+          Anyone with the webhook address can post to that channel, so keep it private. A game's webhook is visible to
+          everyone in that game.
+        </p>
+
+        <h5>What gets sent (for custom webhooks)</h5>
+        <p>
+          Play Your Damn Turn sends an HTTP <code>POST</code> with a JSON body like this. It doesn't retry, and it waits
+          at most 5 seconds for a response.
+        </p>
+        <pre class="bg-body-tertiary p-2 rounded"><code>{{ examplePayload }}</code></pre>
+        <ul>
+          <li><code>content</code> is the message Discord shows.</li>
+          <li>
+            <code>civName</code> and <code>leaderName</code> are the current player's civ and leader (empty if they
+            haven't picked one).
+          </li>
+          <li><code>steamId</code> is the current player's Steam ID, for bots that want to look up who to ping.</li>
+          <li>
+            <code>value1</code>, <code>value2</code> and <code>value3</code> repeat the game name, player and round in
+            the format the old Play By Cloud used, so hooks built for it (like IFTTT applets) keep working.
+          </li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="hide()">OK</button>
+      </div>
+    </div>
+  </div>
+</div>

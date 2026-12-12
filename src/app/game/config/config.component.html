@@ -533,9 +533,8 @@
       <div class="invalid-feedback">The webhook URL must be a full web address starting with https://</div>
     }
     <div class="form-text">
-      A URL to send turn notifications to when there is a new turn for any player in this game. The HTTP request will be
-      a POST with the following parameters: gameName, userName, round, civName, leaderName. The value1/2/3 parameters
-      used by Play By Cloud will also be sent, so any hook set up for Play By Cloud should work for this as well.
+      Turn notifications for every player in this game get sent here, for example to a Discord channel.
+      <pydt-webhook-help kind="game"></pydt-webhook-help>
     </div>
   </div>
 </div>

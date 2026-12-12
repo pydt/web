@@ -15,6 +15,7 @@ import { map } from "rxjs/operators";
 import { AuthService, NotificationService } from "../../shared";
 import { Router, RouterLink } from "@angular/router";
 import { UserInfoComponent } from "../info/info.component";
+import { WebhookHelpComponent } from "../../shared/webhook-help/webhook-help.component";
 import { FormsModule } from "@angular/forms";
 import { TabsetComponent, TabDirective } from "ngx-bootstrap/tabs";
 import { ClipboardModule } from "ngx-clipboard";
@@ -25,7 +26,16 @@ import { AsyncPipe } from "@angular/common";
   templateUrl: "./profile.component.html",
   styleUrls: ["./profile.component.scss"],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [UserInfoComponent, FormsModule, TabsetComponent, TabDirective, ClipboardModule, RouterLink, AsyncPipe],
+  imports: [
+    UserInfoComponent,
+    FormsModule,
+    TabsetComponent,
+    TabDirective,
+    ClipboardModule,
+    RouterLink,
+    AsyncPipe,
+    WebhookHelpComponent,
+  ],
 })
 export class UserProfileComponent implements OnInit {
   private authApi = inject(AuthApi);

@@ -1,0 +1,41 @@
+import { ChangeDetectionStrategy, Component, input, viewChild } from "@angular/core";
+import { ModalDirective } from "ngx-bootstrap/modal";
+
+// "How do webhooks work?" link plus the pop-up it opens: when PYDT calls a webhook, what it sends,
+// and how to point one at a Discord channel. Used next to the game and the profile webhook boxes.
+@Component({
+  selector: "pydt-webhook-help",
+  templateUrl: "./webhook-help.component.html",
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [ModalDirective],
+})
+export class WebhookHelpComponent {
+  // "game": the game's webhook (every player's turns); "user": the profile webhook (your turns only)
+  readonly kind = input<"game" | "user">("game");
+  readonly modal = viewChild.required<ModalDirective>("modal");
+
+  readonly examplePayload = JSON.stringify(
+    {
+      gameName: "Friday Night Civ",
+      userName: "Bob",
+      round: 42,
+      civName: "Rome",
+      leaderName: "Trajan",
+      content: "It's Bob's turn in Friday Night Civ (Round 42)",
+      steamId: "76561197960287930",
+      value1: "Friday Night Civ",
+      value2: "Bob",
+      value3: 42,
+    },
+    null,
+    2,
+  );
+
+  show(): void {
+    this.modal().show();
+  }
+
+  hide(): void {
+    this.modal().hide();
+  }
+}

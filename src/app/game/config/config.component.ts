@@ -16,6 +16,7 @@ import { ConfigureGameModel } from "./configure-game.model";
 import { FormsModule } from "@angular/forms";
 import { MarkdownComponent } from "ngx-markdown";
 import { InfoTooltipComponent } from "../../shared/info-tooltip/info-tooltip.component";
+import { WebhookHelpComponent } from "../../shared/webhook-help/webhook-help.component";
 import { AsyncPipe } from "@angular/common";
 
 @Component({
@@ -32,6 +33,7 @@ import { AsyncPipe } from "@angular/common";
     MapPipe,
     MapSizePipe,
     AsyncPipe,
+    WebhookHelpComponent,
   ],
 })
 export class ConfigureGameComponent implements OnInit {
