@@ -197,8 +197,8 @@ described below.`,
         question: "How does a game end?",
         answer: `Play Your Damn Turn can't tell when someone has won in the game itself. When the game is decided, or your
 group agrees it's over, everyone except one player **surrenders** from the game's page. As soon as fewer than two
-human players are left, the game is marked as finished. It doesn't matter what order people surrender in, and the
-last player doesn't need to do anything.`,
+human players are left, the game is marked as finished. It doesn't matter what order people surrender in. The last
+player can press **End Game** on the game's page to take it off their list.`,
       },
       {
         id: "play-outside",
