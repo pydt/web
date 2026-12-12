@@ -13,6 +13,7 @@ import { ForumComponent } from "./forum/forum.component";
 import { canActivateFn } from "./shared";
 import { NotFoundComponent } from "./not-found.component";
 import { ChangeLogComponent } from "./changelog/changelog.component";
+import { FaqComponent } from "./faq/faq.component";
 
 /* eslint-disable max-len */
 const routes: Routes = [
@@ -83,6 +84,11 @@ const routes: Routes = [
     data: { meta: { title: "Your Games" } },
   },
   {
+    path: "faq",
+    component: FaqComponent,
+    data: { meta: { title: "Frequently Asked Questions" } },
+  },
+  {
     path: "changelog",
     component: ChangeLogComponent,
     data: { meta: { title: "Changelog" } },
@@ -91,4 +97,5 @@ const routes: Routes = [
 ];
 /* eslint-enable max-len */
 
-export const routing = RouterModule.forRoot(routes);
+// anchorScrolling: FAQ links like /faq#end-game jump to that question
+export const routing = RouterModule.forRoot(routes, { anchorScrolling: "enabled" });

@@ -1,0 +1,22 @@
+// Keep a linked question clear of the fixed navbar when the page scrolls to it
+.faq-question,
+section {
+  scroll-margin-top: 80px;
+}
+
+.faq-anchor {
+  margin-left: 0.4rem;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.faq-question:hover .faq-anchor,
+.faq-anchor:focus {
+  opacity: 0.6;
+}
+
+// The answers are rendered markdown: no gap under the last paragraph or list
+:host ::ng-deep .faq-question markdown > :last-child {
+  margin-bottom: 0;
+}

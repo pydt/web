@@ -126,6 +126,21 @@ $web-font-path: "https://fonts.googleapis.com/css?family=Lato:400,700,400italic"
     }
   }
 
+  // Hamburger mode: the container has a max width, so paint the active link's background out to both edges
+  // of the screen with a sideways shadow (clipped top and bottom). The text stays lined up with the logo.
+  @include media-breakpoint-down(lg) {
+    .nav-item > .nav-link {
+      flex-grow: 1;
+    }
+
+    .nav-item.active > .nav-link,
+    .nav-item > .nav-link.active {
+      $active-bg: color.adjust(#2c3e50, $lightness: -10%);
+      box-shadow: 0 0 0 100vmax $active-bg;
+      clip-path: inset(0 -100vmax);
+    }
+  }
+
   .navbar-toggler {
     border-color: rgba(255, 255, 255, 0.3);
   }

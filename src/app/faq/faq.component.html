@@ -1,0 +1,40 @@
+<div class="container pt-3 pb-4 faq">
+  <h1>Frequently Asked Questions</h1>
+  <p class="lead">
+    Can't find your answer here? Ask in
+    <a href="https://discourse.playyourdamnturn.com/c/game-support/11" target="_blank" rel="noopener">Game Support</a>
+    on the forum.
+  </p>
+
+  <nav class="card card-body mb-4" aria-label="FAQ contents">
+    <div class="row">
+      @for (section of sections; track section.id) {
+        <div class="col-md-6 col-lg-4 mb-2">
+          <h2 class="h6 mt-0 mb-1">{{ section.title }}</h2>
+          <ul class="list-unstyled mb-0">
+            @for (q of section.questions; track q.id) {
+              <li>
+                <a [routerLink]="[]" [fragment]="q.id">{{ q.question }}</a>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </nav>
+
+  @for (section of sections; track section.id) {
+    <section [id]="section.id" class="mb-4">
+      <h2>{{ section.title }}</h2>
+      @for (q of section.questions; track q.id) {
+        <div class="card card-body mb-3 faq-question" [id]="q.id">
+          <h3 class="h5 mt-0">
+            {{ q.question }}
+            <a class="faq-anchor" [routerLink]="[]" [fragment]="q.id" [attr.aria-label]="'Link to ' + q.question">#</a>
+          </h3>
+          <markdown [data]="q.answer"></markdown>
+        </div>
+      }
+    </section>
+  }
+</div>
