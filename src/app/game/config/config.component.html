@@ -401,7 +401,14 @@
 <div class="row mb-3">
   <label for="password" class="col-sm-3 col-form-label">Game Password:</label>
   <div class="col-sm-9">
-    <input type="password" class="form-control" id="password" [(ngModel)]="model.password" name="password" />
+    <input
+      type="password"
+      class="form-control"
+      id="password"
+      autocomplete="new-password"
+      [(ngModel)]="model.password"
+      name="password"
+    />
     <div class="form-text">
       If you wish for your game to be protected so that only people who know the password can join, set a password in
       the field above.
@@ -510,7 +517,21 @@
 <div class="row mb-3">
   <label for="webhookUrl" class="col-sm-3 col-form-label">Webhook URL:</label>
   <div class="col-sm-9">
-    <input type="text" class="form-control" id="webhookUrl" [(ngModel)]="model.webhookUrl" name="webhookUrl" />
+    <!-- autocomplete off: browsers and password managers were filling the game name in here -->
+    <input
+      type="url"
+      class="form-control"
+      id="webhookUrl"
+      autocomplete="off"
+      pattern="\s*https?://\S+\s*"
+      [(ngModel)]="model.webhookUrl"
+      name="webhookUrl"
+      #webhookUrl="ngModel"
+      [class.is-invalid]="webhookUrl.invalid"
+    />
+    @if (webhookUrl.invalid) {
+      <div class="invalid-feedback">The webhook URL must be a full web address starting with https://</div>
+    }
     <div class="form-text">
       A URL to send turn notifications to when there is a new turn for any player in this game. The HTTP request will be
       a POST with the following parameters: gameName, userName, round, civName, leaderName. The value1/2/3 parameters

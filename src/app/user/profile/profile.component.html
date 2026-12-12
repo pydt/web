@@ -240,18 +240,27 @@
                   The value1/2/3 parameters used by Play By Cloud will also be sent, so any hook set up for Play By
                   Cloud should work for this as well.
                 </p>
-                <form (ngSubmit)="onWebhookSubmit()">
+                <form (ngSubmit)="onWebhookSubmit()" #webhookForm="ngForm">
                   <div class="mb-3">
                     <label for="webhookUrl">Webhook URL</label>
                     <input
-                      type="text"
+                      type="url"
                       class="form-control"
                       id="webhookUrl"
+                      autocomplete="off"
+                      pattern="\s*https?://\S+\s*"
                       [(ngModel)]="pud.webhookUrl"
                       name="webhookUrl"
+                      #webhookUrl="ngModel"
+                      [class.is-invalid]="webhookUrl.invalid"
                     />
+                    @if (webhookUrl.invalid) {
+                      <div class="invalid-feedback">
+                        The webhook URL must be a full web address starting with https://
+                      </div>
+                    }
                   </div>
-                  <button type="submit" class="btn btn-secondary">Submit</button>
+                  <button type="submit" class="btn btn-secondary" [disabled]="webhookForm.invalid">Submit</button>
                 </form>
               </div>
             </tab>
@@ -263,11 +272,11 @@
                 </p>
                 <form (ngSubmit)="onForumUsernameSubmit()">
                   <div class="mb-3">
-                    <label for="webhookUrl">Forum Username</label>
+                    <label for="forumUsername">Forum Username</label>
                     <input
                       type="text"
                       class="form-control"
-                      id="webhookUrl"
+                      id="forumUsername"
                       [(ngModel)]="user.forumUsername"
                       name="forumUsername"
                     />
