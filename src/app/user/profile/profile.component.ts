@@ -166,7 +166,9 @@ export class UserProfileComponent implements OnInit {
   }
 
   onWebhookSubmit(): void {
-    this.userApi.setWebhookUrl({ webhookUrl: this.currentUser$.value.pud.webhookUrl }).subscribe(pud => {
+    const { webhookUrl, discordUserId } = this.currentUser$.value.pud;
+
+    this.userApi.setWebhookUrl({ webhookUrl, discordUserId: discordUserId || "" }).subscribe(pud => {
       this.setPud(pud);
       this.notificationService.showAlert({
         type: "success",

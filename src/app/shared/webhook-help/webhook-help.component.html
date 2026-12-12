@@ -54,7 +54,8 @@
         </ol>
         <p>
           The next turn will post a message like <em>"It's Bob's turn in Friday Night Civ (Round 42)"</em> in that
-          channel. Discord's own guide:
+          channel. Players who add their Discord user ID on their profile's Webhook Notifications tab also get pinged,
+          as <em>"@Bob It's Bob's turn…"</em>. Discord's own guide:
           <a
             href="https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks"
             target="_blank"
@@ -80,6 +81,10 @@
             haven't picked one).
           </li>
           <li><code>steamId</code> is the current player's Steam ID, for bots that want to look up who to ping.</li>
+          <li>
+            <code>discordUserId</code> is the current player's Discord user ID, if they've set one, so bots and relays
+            can mention them. Discord webhooks already include the mention in <code>content</code>.
+          </li>
           <li>
             <code>value1</code>, <code>value2</code> and <code>value3</code> repeat the game name, player and round in
             the format the old Play By Cloud used, so hooks built for it (like IFTTT applets) keep working.

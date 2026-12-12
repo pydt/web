@@ -258,6 +258,33 @@
                       </div>
                     }
                   </div>
+                  <div class="mb-3">
+                    <label for="discordUserId">Discord User ID (optional)</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="discordUserId"
+                      autocomplete="off"
+                      inputmode="numeric"
+                      pattern="\s*(<@!?)?\d{17,20}>?\s*"
+                      [(ngModel)]="pud.discordUserId"
+                      name="discordUserId"
+                      #discordUserId="ngModel"
+                      [class.is-invalid]="discordUserId.invalid"
+                    />
+                    @if (discordUserId.invalid) {
+                      <div class="invalid-feedback">
+                        That doesn't look like a Discord user ID. It's a long number (17-20 digits), not your username.
+                      </div>
+                    }
+                    <div class="form-text">
+                      Set this to get pinged in Discord when it's your turn, in your own webhook above and in any game
+                      whose webhook posts to Discord. To find it in Discord: User Settings &rarr; Advanced &rarr; turn
+                      on
+                      <strong>Developer Mode</strong>, then click your name or picture and choose
+                      <strong>Copy User ID</strong>.
+                    </div>
+                  </div>
                   <button type="submit" class="btn btn-secondary" [disabled]="webhookForm.invalid">Submit</button>
                 </form>
               </div>
