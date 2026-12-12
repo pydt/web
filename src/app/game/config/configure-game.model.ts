@@ -1,8 +1,8 @@
-import { Game, DLC, CivGame, ModelMap, CountdownUtility } from "pydt-shared";
+import { Game, DLC, CivGame, CivMap, CountdownUtility } from "pydt-shared";
 
 export class ConfigureGameModel {
   private _slots = this.civGame.mapSizes[2]?.players || 6;
-  private _mapFile = (this.civGame.maps[0] as ModelMap)?.file;
+  private _mapFile = this.civGame.maps[0]?.file;
   private _mapSize = this.civGame.mapSizes[2]?.key;
 
   public displayName: string;
@@ -13,10 +13,11 @@ export class ConfigureGameModel {
   public webhookUrl: string;
   public gameSpeed = this.civGame.gameSpeeds[0]?.key;
   public allowJoinAfterStart = false;
-  public randomOnly = Game.RandomOnlyEnum.EITHER;
+  public randomOnly: Game.RandomOnlyEnum = Game.RandomOnlyEnum.Either;
   public allowDuplicateLeaders = false;
   public turnTimerEnabled;
-  public turnTimerVacationHandling = Game.TurnTimerVacationHandlingEnum.SKIPAFTERTIMER;
+  public turnTimerVacationHandling: Game.TurnTimerVacationHandlingEnum =
+    Game.TurnTimerVacationHandlingEnum.SkipAfterTimer;
   // Off: the turn timer waits on a player who asked for a substitute. Forum #14493.
   public turnTimerSkipSubstitutionRequested = false;
   // Max average turn time (over each player's last 100 turns) to join, in hours. Forum #9293.
@@ -87,8 +88,8 @@ export class ConfigureGameModel {
     return Object.keys(this.dlc).filter(key => this.dlc[key]);
   }
 
-  get selectedMap(): ModelMap {
-    return this.civGame.maps.find((map: ModelMap) => map.file === this.mapFile) as ModelMap;
+  get selectedMap(): CivMap {
+    return this.civGame.maps.find(map => map.file === this.mapFile);
   }
 
   get mapFile() {
