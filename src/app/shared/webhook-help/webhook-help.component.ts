@@ -8,6 +8,16 @@ import { ModalDirective } from "ngx-bootstrap/modal";
   templateUrl: "./webhook-help.component.html",
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ModalDirective],
+  // The pop-up sits inside the form's help text (small, grey) on the game page and in a plain
+  // paragraph on the profile, and would inherit that text style. Reset it so both look the same.
+  styles: `
+    .modal {
+      font-size: var(--bs-body-font-size);
+      font-weight: var(--bs-body-font-weight);
+      line-height: var(--bs-body-line-height);
+      color: var(--bs-body-color);
+    }
+  `,
 })
 export class WebhookHelpComponent {
   // "game": the game's webhook (every player's turns); "user": the profile webhook (your turns only)

@@ -234,10 +234,10 @@
             </tab>
             <tab heading="Webhook Notifications">
               <div class="card card-body">
-                <p>
+                <div class="mb-3">
                   Notifications for your turns in any game get sent here, for example to your own Discord channel.
                   <pydt-webhook-help kind="user"></pydt-webhook-help>
-                </p>
+                </div>
                 <form (ngSubmit)="onWebhookSubmit()" #webhookForm="ngForm">
                   <div class="mb-3">
                     <label for="webhookUrl">Webhook URL</label>
