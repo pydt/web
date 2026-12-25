@@ -2,6 +2,17 @@
 <html>
   <head>
     <meta charset="utf-8" />
+    <script>
+      // A link to our site clicked in the embedded forum loads inside the /forum iframe, doubling the header. Move the
+      // whole tab there instead (forum #13314). replace() so Back doesn't land on the nested page again.
+      try {
+        if (window.top !== window.self && window.top.location.origin === window.location.origin) {
+          window.top.location.replace(window.location.href);
+        }
+      } catch {
+        // Framed by another origin: leave it alone
+      }
+    </script>
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Play Your Damn Turn!</title>
