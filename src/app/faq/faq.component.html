@@ -8,7 +8,7 @@
 
   <nav class="card card-body mb-4" aria-label="FAQ contents">
     <div class="row">
-      @for (section of sections; track section.id) {
+      @for (section of sections(); track section.id) {
         <div class="col-md-6 col-lg-4 mb-2">
           <h2 class="h6 mt-0 mb-1">{{ section.title }}</h2>
           <ul class="list-unstyled mb-0">
@@ -23,7 +23,7 @@
     </div>
   </nav>
 
-  @for (section of sections; track section.id) {
+  @for (section of sections(); track section.id) {
     <section [id]="section.id" class="mb-4">
       <h2>{{ section.title }}</h2>
       @for (q of section.questions; track q.id) {
