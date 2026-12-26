@@ -7,6 +7,7 @@ on:
       - develop
 permissions:
   contents: read
+  id-token: write # lets the job sign in to AWS as the github-deploy role
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -25,10 +26,18 @@ jobs:
           node uploadSourceMaps.js
           cd _sls_lambda_universal
           npm install
-          npm run deploy-${{ steps.extract_branch.outputs.branch }}
         env:
-          AWS_ACCESS_KEY_ID: ${{secrets.AWS_ACCESS_KEY_ID}}
-          AWS_SECRET_ACCESS_KEY: ${{secrets.AWS_SECRET_ACCESS_KEY}}
+          ROLLBAR_SERVER_API_KEY: ${{secrets.ROLLBAR_SERVER_API_KEY}}
+      # Short-lived credentials, so there's no AWS key to store. The role only trusts develop and
+      # master, and can't change IAM: if a deploy changes a Lambda role's permissions
+      # (provider.iam in serverless.yml), run that deploy with an admin login instead.
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::583172113704:role/github-deploy
+          aws-region: us-east-1
+      - run: npm run deploy-${{ steps.extract_branch.outputs.branch }}
+        working-directory: _sls_lambda_universal
+        env:
           SERVERLESS_ACCESS_KEY: ${{secrets.SERVERLESS_ACCESS_KEY}}
           ROLLBAR_SERVER_API_KEY: ${{secrets.ROLLBAR_SERVER_API_KEY}}
       # Mark the deploy in Rollbar (revision matches the code_version the site
@@ -43,15 +52,11 @@ jobs:
             || echo "::warning::Could not report the deploy to Rollbar"
         env:
           ROLLBAR_SERVER_API_KEY: ${{secrets.ROLLBAR_SERVER_API_KEY}}
+      # Everything, not just the service worker files: if ngsw.json lists a new hash for a file
+      # (say, a replaced image) while CloudFront still serves the old copy, the service worker
+      # rejects the whole new version and users stay on the old one. "/*" counts as one path.
       - name: Invalidate CloudFront
-        uses: chetan/invalidate-cloudfront-action@v2
+        run: aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION" --paths "/*"
         env:
           # Name both secrets: a computed secrets[...] lookup makes GitHub pass every secret to the runner
           DISTRIBUTION: ${{ github.ref_name == 'master' && secrets.DISTRIBUTION_MASTER || secrets.DISTRIBUTION_DEVELOP }}
-          # Everything, not just the service worker files: if ngsw.json lists a new hash for a file
-          # (say, a replaced image) while CloudFront still serves the old copy, the service worker
-          # rejects the whole new version and users stay on the old one. "/*" counts as one path.
-          PATHS: "/*"
-          AWS_REGION: "us-east-1"
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
