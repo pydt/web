@@ -11,6 +11,7 @@ provider:
   memorySize: 1024
   timeout: 30
   stage: dev
+  logRetentionInDays: 545 # about 18 months; CloudWatch only takes certain values
   environment:
     ROLLBAR_SERVER_API_KEY: ${env:ROLLBAR_SERVER_API_KEY}
     ROLLBAR_ENV: ${opt:stage, self:provider.stage}
