@@ -170,7 +170,9 @@ check the open games list for ones without a password, or start your own and lea
 missed setting or a bad start.
 - **Admin Tools &rarr; Manage Mods:** change the mods in the save.
 
-Other changes (name, turn order, number of players, game speed) need help: ask in
+Turn order can't be changed once the first turn has been played.
+
+Other changes (name, number of players, game speed) need help: ask in
 [Game Support](https://discourse.playyourdamnturn.com/c/game-support/11) with a link to the game.`,
       },
       {
