@@ -170,9 +170,10 @@ check the open games list for ones without a password, or start your own and lea
 missed setting or a bad start.
 - **Admin Tools &rarr; Manage Mods:** change the mods in the save.
 
-Turn order can't be changed once the first turn has been played.
+The name can't be changed once the game has started. Turn order, game speed and the number of civs can't be changed
+once the first turn has been played.
 
-Other changes (name, number of players, game speed) need help: ask in
+If you have another problem with a game, ask in
 [Game Support](https://discourse.playyourdamnturn.com/c/game-support/11) with a link to the game.`,
       },
       {
