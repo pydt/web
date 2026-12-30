@@ -168,7 +168,8 @@ export class UserProfileComponent implements OnInit {
   onWebhookSubmit(): void {
     const { webhookUrl, discordUserId } = this.currentUser$.value.pud;
 
-    this.userApi.setWebhookUrl({ webhookUrl, discordUserId: discordUserId || "" }).subscribe(pud => {
+    // The API requires webhookUrl, and it's undefined until one is saved. Blank clears it.
+    this.userApi.setWebhookUrl({ webhookUrl: webhookUrl || "", discordUserId: discordUserId || "" }).subscribe(pud => {
       this.setPud(pud);
       this.notificationService.showAlert({
         type: "success",
